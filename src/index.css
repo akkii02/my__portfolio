@@ -1,94 +1,103 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-:root {
-  --color-canvas-default: #0d1117;
-  --color-canvas-subtle: #161b22;
-  --color-border-default: #30363d;
-  --color-fg-default: #c9d1d9;
-  --color-fg-muted: #8b949e;
-  --color-accent-fg: #58a6ff;
-  --color-success-fg: #3fb950;
-  --color-danger-fg: #f85149;
-  
-  /* Modern Accent Colors */
-  --color-accent-glow: rgba(88, 166, 255, 0.15);
-  --color-border-hover: #8b949e;
-  --gradient-primary: linear-gradient(135deg, #58a6ff 0%, #bc8cf2 100%);
-  
-  /* GitHub Contribution Graph Colors */
-  --color-calendar-graph-day-bg: #161b22;
-  --color-calendar-graph-day-L1-bg: #0e4429;
-  --color-calendar-graph-day-L2-bg: #006d32;
-  --color-calendar-graph-day-L3-bg: #26a641;
-  --color-calendar-graph-day-L4-bg: #39d353;
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./fonts/dm-sans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
 }
 
-* {
+@font-face {
+  font-family: 'Caveat';
+  src: url('./fonts/caveat.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fafaf8;
+  --ink: #161619;
+  --muted: #55565d;
+  --line: #dededc;
+  --outline: #bfbfc1;
+  --surface: #fff;
+  --tint: #f0f0ee;
+  --blue: #2452ef;
+  --accent: #2452ef;
+  --header: 86px;
+  --gutter: max(6vw, 24px);
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+}
+
+:root[data-theme='dark'] {
+  --paper: #101114;
+  --ink: #f7f7fa;
+  --muted: #b4b6be;
+  --line: #303137;
+  --outline: #595c67;
+  --surface: #18191e;
+  --tint: #212228;
+  --accent: #88a6ff;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+body, h1, h2, h3, h4, ul, p, figure {
   margin: 0;
-  padding: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }
 
 body {
-  background-color: var(--color-canvas-default);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(88, 166, 255, 0.05) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(188, 140, 242, 0.05) 0px, transparent 50%);
-  color: var(--color-fg-default);
-  line-height: 1.5;
-  font-size: 14px;
-  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 'DM Sans', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: var(--color-accent-fg);
+a, button {
+  color: inherit;
   text-decoration: none;
-  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s, background-color .2s, border-color .2s, transform .2s;
 }
 
-a:hover {
-  text-decoration: none;
-  color: #79c0ff;
+button {
+  border: none;
+  padding: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }
 
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 16px;
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
 }
 
-.customScrollbar::-webkit-scrollbar {
-  width: 8px;
+svg {
+  display: block;
+  flex-shrink: 0;
 }
 
-.customScrollbar::-webkit-scrollbar-track {
-  background: var(--color-canvas-default);
+::selection {
+  background: #c5d5ff;
+  color: #161619;
 }
 
-.customScrollbar::-webkit-scrollbar-thumb {
-  background: #30363d;
-  border-radius: 10px;
-  border: 2px solid var(--color-canvas-default);
+@media (max-width: 900px) {
+  :root { --header: 72px; }
 }
 
-.customScrollbar::-webkit-scrollbar-thumb:hover {
-  background: #484f58;
-}
-
-/* Entrance Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
-
-.animateIn {
-  animation: fadeInUp 0.5s ease forwards;
-}
-

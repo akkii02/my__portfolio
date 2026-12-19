@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none">
+  <defs>
+    <linearGradient id="back" x2=".8" y2="1">
+      <stop stop-color="#163951"/><stop offset="1" stop-color="#072631"/>
+    </linearGradient>
+    <linearGradient id="chart" x2="0" y2="1">
+      <stop stop-color="#5cfbc3" stop-opacity=".56"/><stop offset="1" stop-color="#11c998" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shine" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <path id="graph" d="M0 340 31 316 56 326 73 293 96 304 126 253 149 270 180 217 208 234 228 212 243 230 260 227 290 275 303 265 322 282 345 236 358 249 385 200 404 215 436 149 448 161 471 122 503 161 520 151 534 166 559 125 577 140 604 92 620 105 640 68"/>
+  </defs>
+  <path fill="url(#back)" d="M0 0h640v430H0z"/>
+  <path stroke="#c2ebf6" opacity=".15" stroke-dasharray="4 7" d="M0 207h640M0 278h640M0 349h640"/>
+  <circle cx="100" cy="95" r="31" fill="#ff9e28"/>
+  <g font-family="Arial,sans-serif" fill="#fff" font-weight="bold">
+    <g transform="translate(100 95) rotate(14)">
+      <text x="-13" y="13" font-size="36">B</text>
+      <path d="M-5-19v6M4-19v6M-5 12v6M4 12v6" stroke="white" stroke-width="3"/>
+    </g>
+    <text x="151" y="106" font-size="32" letter-spacing="-.8">Bitcoin</text>
+    <text x="275" y="104" font-weight="normal" font-size="23" opacity=".65">BTC</text>
+    <text x="68" y="181" font-size="43" letter-spacing="-1">$68,521.74</text>
+    <rect x="310" y="147" width="99" height="38" rx="19" fill="#125454"/>
+    <text x="326" y="173" font-size="20" fill="#62f6ba">+8.12%</text>
+  </g>
+  <use href="#graph" stroke="#53f3b5" stroke-width="8" filter="url(#shine)" opacity=".48"/>
+  <path fill="url(#chart)" d="M0 340 31 316 56 326 73 293 96 304 126 253 149 270 180 217 208 234 228 212 243 230 260 227 290 275 303 265 322 282 345 236 358 249 385 200 404 215 436 149 448 161 471 122 503 161 520 151 534 166 559 125 577 140 604 92 620 105 640 68V369H0Z"/>
+  <use href="#graph" stroke="#55f4b6" stroke-width="4" stroke-linejoin="round"/>
+  <text x="72" y="389" fill="white" opacity=".68" font-family="Arial,sans-serif" font-size="17" word-spacing="44">00:00 04:00 08:00 12:00 16:00 20:00</text>
+</svg>

@@ -1,101 +1,133 @@
-import React, { useState } from 'react';
-import styles from './ModernLayout.module.css';
+import { useEffect, useRef, useState } from 'react';
+import { FiArrowUpRight, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
 import Hero from './Hero';
 import ProjectSection from './ProjectSection';
 import Experience from '../Experience/Experience';
-import Skill from '../Skills/Skill';
+import Skill, { CoreStack } from '../Skills/Skill';
 import Education from '../Education/Education';
 import Footer from '../Footer/Footer';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHome, faCode, faBriefcase, faGraduationCap, faUser } from '@fortawesome/free-solid-svg-icons';
+import styles from './ModernLayout.module.css';
 
-const ModernLayout = ({ projects = [] }) => {
-    const [activeSection, setActiveSection] = useState('home');
+const sections = ['home', 'projects', 'experience', 'skills', 'education'];
 
-    const scrollToSection = (id) => {
-        const element = document.getElementById(id);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-            setActiveSection(id);
-        }
+function ThemeButton() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark';
+    setDark(!dark);
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // The switch still works when browser storage is disabled.
+    }
+  }
+
+  return (
+    <button className={styles.iconButton} onClick={toggleTheme} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>
+      {dark ? <FiSun /> : <FiMoon />}
+    </button>
+  );
+}
+
+function Header() {
+  const [active, setActive] = useState('home');
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef(null);
+  const header = useRef(null);
+
+  useEffect(() => {
+    const elements = sections.map(id => document.getElementById(id));
+    function trackSection() {
+      const cutoff = window.innerHeight * .32;
+      const current = elements.filter(el => el.getBoundingClientRect().top <= cutoff).pop();
+      setActive(current?.id || 'home');
+    }
+    trackSection();
+    window.addEventListener('scroll', trackSection, { passive: true });
+    window.addEventListener('resize', trackSection);
+    return () => {
+      window.removeEventListener('scroll', trackSection);
+      window.removeEventListener('resize', trackSection);
     };
+  }, []);
 
-    return (
-        <div className={styles.wrapper}>
-            {/* Sidebar Navigation */}
-            <nav className={styles.sidebar}>
-                <div className={styles.logo}>AS</div>
-                <div className={styles.navLinks}>
-                    <button 
-                        onClick={() => scrollToSection('home')} 
-                        className={`${styles.navItem} ${activeSection === 'home' ? styles.active : ''}`}
-                        title="Home"
-                    >
-                        <FontAwesomeIcon icon={faHome} />
-                    </button>
-                    <button 
-                        onClick={() => scrollToSection('projects')} 
-                        className={`${styles.navItem} ${activeSection === 'projects' ? styles.active : ''}`}
-                        title="Projects"
-                    >
-                        <FontAwesomeIcon icon={faCode} />
-                    </button>
-                    <button 
-                        onClick={() => scrollToSection('experience')} 
-                        className={`${styles.navItem} ${activeSection === 'experience' ? styles.active : ''}`}
-                        title="Experience"
-                    >
-                        <FontAwesomeIcon icon={faBriefcase} />
-                    </button>
-                    <button 
-                        onClick={() => scrollToSection('skills')} 
-                        className={`${styles.navItem} ${activeSection === 'skills' ? styles.active : ''}`}
-                        title="Skills"
-                    >
-                        <FontAwesomeIcon icon={faUser} />
-                    </button>
-                    <button 
-                        onClick={() => scrollToSection('education')} 
-                        className={`${styles.navItem} ${activeSection === 'education' ? styles.active : ''}`}
-                        title="Education"
-                    >
-                        <FontAwesomeIcon icon={faGraduationCap} />
-                    </button>
-                </div>
-            </nav>
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(event) {
+      if (!header.current.contains(event.target)) setOpen(false);
+    }
+    function onKeyDown(event) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        menuButton.current.focus();
+      }
+    }
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
 
-            {/* Main Content Area */}
-            <main className={styles.mainContent}>
-                <section id="home" className={`${styles.section} animateIn`}>
-                    <Hero />
-                </section>
-
-                <section id="projects" className={styles.section}>
-                    <ProjectSection projects={projects} />
-                </section>
-
-                <section id="experience" className={styles.section}>
-                    <div className={styles.sectionCard}>
-                        <Experience />
-                    </div>
-                </section>
-
-                <section id="skills" className={styles.section}>
-                    <div className={styles.sectionCard}>
-                        <Skill />
-                    </div>
-                </section>
-
-                <section id="education" className={styles.section}>
-                    <div className={styles.sectionCard}>
-                        <Education />
-                    </div>
-                </section>
-
-                <Footer />
-            </main>
+  const close = () => setOpen(false);
+  return (
+    <header className={styles.header} ref={header}>
+      <div className={`container ${styles.bar}`}>
+        <a href="#home" aria-label="AS. Akshay Sable home" className={styles.logo} onClick={close}>
+          AS<span>.</span>
+        </a>
+        <div className={styles.controls}>
+          <ThemeButton />
+          <a className={`button ${styles.talk}`} href="#contact" onClick={close}>
+            Let’s talk <FiArrowUpRight aria-hidden="true" />
+          </a>
+          <button
+            ref={menuButton}
+            className={`${styles.menuButton} ${styles.iconButton}`}
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="navigation"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            {open ? <FiX /> : <FiMenu />}
+          </button>
         </div>
-    );
-};
+        <nav id="navigation" aria-label="Main" className={`${styles.nav} ${open ? styles.open : ''}`}>
+          {sections.map(id => (
+            <a
+              href={`#${id}`}
+              key={id}
+              aria-current={active === id ? 'location' : undefined}
+              onClick={close}
+            >
+              {id[0].toUpperCase() + id.slice(1)}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
 
-export default ModernLayout;
+export default function ModernLayout({ projects }) {
+  return (
+    <>
+      <a href="#home" className={styles.skip}>Skip to content</a>
+      <Header />
+      <main className="container">
+        <Hero />
+        <CoreStack />
+        <ProjectSection projects={projects} />
+        <Experience />
+        <Skill />
+        <Education />
+      </main>
+      <Footer />
+    </>
+  );
+}

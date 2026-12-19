@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none">
+  <defs>
+    <linearGradient id="mint" x2=".85" y2="1">
+      <stop stop-color="#d6f7ed"/><stop offset="1" stop-color="#7bdfb8"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".25" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#f2fffb"/>
+    </linearGradient>
+    <linearGradient id="stamp" x2=".75" y2="1">
+      <stop stop-color="#28daa3"/><stop offset="1" stop-color="#008b66"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="220%" height="240%">
+      <feDropShadow dx="0" dy="19" stdDeviation="16" flood-color="#003f30" flood-opacity=".25"/>
+    </filter>
+    <g id="lines" stroke="#bbd3cf" stroke-width="6" stroke-linecap="round">
+      <path d="M31 0h160M31 16h180M31 32h111"/>
+    </g>
+  </defs>
+  <path fill="url(#mint)" d="M0 0h640v430H0z"/>
+  <g transform="translate(232 65) rotate(12 116 148)">
+    <rect width="232" height="296" rx="15" fill="#133737" filter="url(#shadow)"/>
+    <use href="#lines" y="34" opacity=".3"/>
+    <use href="#lines" y="92" opacity=".3"/>
+    <use href="#lines" y="150" opacity=".3"/>
+  </g>
+  <g transform="translate(166 58) rotate(-9 120 153)">
+    <rect width="240" height="306" rx="15" fill="url(#paper)" filter="url(#shadow)"/>
+    <path stroke="#163837" stroke-width="13" stroke-linecap="round" d="M35 40h103"/>
+    <path fill="#12b98a" d="M197 20c1 14 8 22 20 23-12 2-19 9-20 23-2-14-9-21-22-23 13-1 20-9 22-23Zm-19-6c1 7 3 10 10 11-7 1-9 4-10 11-1-7-4-10-11-11 7-1 10-4 11-11Z"/>
+    <use href="#lines" y="81"/>
+    <rect x="24" y="135" width="185" height="26" rx="5" fill="#adf6d8"/>
+    <path d="M33 148h100m10 0h54" stroke="#0d936f" stroke-width="6" stroke-linecap="round"/>
+    <use href="#lines" y="180"/>
+    <use href="#lines" y="237"/>
+  </g>
+  <g transform="translate(431 276)" filter="url(#shadow)">
+    <circle r="78" fill="#edfffa"/>
+    <circle r="70" fill="url(#stamp)"/>
+    <path d="m-31 0 21 22 42-46" stroke="#fff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

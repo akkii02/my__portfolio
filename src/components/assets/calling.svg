@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none">
+  <defs>
+    <radialGradient id="purple">
+      <stop stop-color="#692baf"/><stop offset=".55" stop-color="#33146a"/><stop offset="1" stop-color="#160e30"/>
+    </radialGradient>
+    <linearGradient id="wave">
+      <stop stop-color="#5846ff"/><stop offset=".33" stop-color="#929dff"/>
+      <stop offset=".52" stop-color="#fff"/><stop offset=".67" stop-color="#ff9df7"/><stop offset="1" stop-color="#b933ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".1" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".24"/><stop offset="1" stop-color="#efecff" stop-opacity=".09"/>
+    </linearGradient>
+    <filter id="blur" x="-40%" y="-70%" width="180%" height="250%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <path id="line" d="M-40 209C28 198 71 260 132 196S206 78 260 180 344 302 411 173 511 253 551 222 615 177 682 205"/>
+    <g id="ripple">
+      <use href="#line"/><use href="#line" transform="translate(0 10) scale(1 .956)"/>
+      <use href="#line" transform="translate(0 20) scale(1 .912)"/>
+      <use href="#line" transform="translate(0 30) scale(1 .868)"/>
+      <use href="#line" transform="translate(0 40) scale(1 .824)"/>
+    </g>
+    <g id="waves" stroke="url(#wave)">
+      <use href="#ripple"/><use href="#ripple" transform="translate(0 50) scale(1 .78)"/>
+      <use href="#ripple" transform="translate(0 89) scale(1 .6084)"/>
+      <use href="#ripple" transform="translate(0 119.4) scale(1 .4746)"/>
+      <use href="#ripple" transform="translate(0 143) scale(1 .37)"/>
+    </g>
+  </defs>
+  <path fill="url(#purple)" d="M0 0h640v430H0z"/>
+  <g transform="translate(0 -23)">
+    <use href="#waves" stroke-width="4" filter="url(#blur)"/>
+    <use href="#waves" transform="translate(640 412) scale(-1 -1)" opacity=".65"/>
+    <use href="#waves" stroke-width="1.35"/>
+  </g>
+  <g fill="#fff" font-family="Arial,sans-serif" font-weight="bold" font-size="26">
+    <text x="338" y="82" text-anchor="middle" letter-spacing="-.9">TokBox AI</text>
+    <path d="M219 70v6m7-11v17m7-22v26m7-20v14m7-10v6" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <rect x="183" y="292" width="274" height="73" rx="36.5" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".36"/>
+  <circle cx="223" cy="328" r="24" fill="#fff" opacity=".17"/>
+  <g stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+    <rect x="219" y="316" width="8" height="14" rx="4"/>
+    <path d="M214 326a9 9 0 0 0 18 0m-9 0m0 9v5"/>
+  </g>
+  <text x="319" y="336" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" letter-spacing="1" fill="white">00:42</text>
+  <circle cx="416" cy="328" r="24" fill="#ff4862"/>
+  <path fill="white" d="M400 330c3-10 29-10 32 0l-1 4h-8l-1-5q-6-3-12 0l-1 5h-8Z"/>
+</svg>

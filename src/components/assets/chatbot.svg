@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none">
+  <defs>
+    <linearGradient id="back" x2="1" y2="1">
+      <stop stop-color="#ede9ff"/><stop offset="1" stop-color="#bdaaff"/>
+    </linearGradient>
+    <linearGradient id="purple" x2=".7" y2="1">
+      <stop stop-color="#9363ff"/><stop offset="1" stop-color="#5b33da"/>
+    </linearGradient>
+    <filter id="lift" x="-50%" y="-70%" width="200%" height="270%">
+      <feDropShadow dy="18" stdDeviation="16" flood-color="#301281" flood-opacity=".25"/>
+    </filter>
+    <path id="star" d="M0-35Q3-3 32 0Q3 3 0 35Q-3 3-32 0Q-3-3 0-35Z"/>
+  </defs>
+  <path fill="url(#back)" d="M0 0h640v430H0z"/>
+  <g transform="translate(257 75) rotate(8 137 80)" filter="url(#lift)">
+    <path d="M35 0h204q35 0 35 35v127l-46-34H35Q0 128 0 93V35Q0 0 35 0Z" fill="url(#purple)"/>
+    <path d="M42 48h187M42 79h126" stroke="white" stroke-width="13" stroke-linecap="round" opacity=".86"/>
+  </g>
+  <g transform="translate(101 167) rotate(-10 154 86)" filter="url(#lift)">
+    <path d="M42 0h227q42 0 42 42v70q0 42-42 42H52L0 192V42Q0 0 42 0Z" fill="white"/>
+    <circle cx="76" cy="77" r="45" fill="#edebff"/>
+    <use href="#star" fill="url(#purple)" transform="translate(73 79) scale(.82)"/>
+    <use href="#star" fill="url(#purple)" transform="translate(94 59) scale(.33)"/>
+    <circle cx="172" cy="78" r="12" fill="#643ae5"/>
+    <circle cx="213" cy="78" r="12" fill="#8968f0"/>
+    <circle cx="254" cy="78" r="12" fill="#b7a5fb"/>
+  </g>
+  <g fill="#fff">
+    <use href="#star" x="475" y="298"/>
+    <use href="#star" transform="translate(514 270) scale(.51)"/>
+  </g>
+</svg>

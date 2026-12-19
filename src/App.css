@@ -1,15 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-body{
-    background-color: #181824;
-    
+.container {
+  width: min(1200px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
 }
-html {
-    scroll-behavior: smooth;
+
+.section {
+  padding-block: clamp(64px, 7vw, 100px);
+  border-bottom: 1px solid var(--line);
+}
+
+.sectionTitle {
+  font-size: clamp(2.4rem, 4.4vw, 3.75rem);
+  font-weight: 720;
+  line-height: 1.07;
+  letter-spacing: -.032em;
+}
+
+.sectionTitle::after {
+  content: '.';
+  color: var(--accent);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 5%;
+}
+
+@media (max-width: 1000px) {
+  .split { grid-template-columns: 1fr; gap: 36px; }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 25px;
+  border-radius: 99px;
+  background: var(--blue);
+  border: 1px solid transparent;
+  color: white;
+  font-size: 1rem;
+  font-weight: 620;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.button svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.1;
+}
+
+.button:hover {
+  background: #163bc4;
+  transform: translateY(-2px);
+}
+
+.buttonOutline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--outline);
+}
+
+.buttonOutline:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+@media (max-width: 520px) {
+  .button {
+    padding: 0 18px;
+    min-height: 49px;
+    gap: 9px;
+    font-size: .94rem;
   }
-  
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #7562E0;
-    scroll-behavior: smooth;
+}
+
+@media (max-width: 370px) {
+  .button {
+    padding: 0 13px;
+    font-size: .86rem;
   }
+}

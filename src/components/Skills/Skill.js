@@ -1,87 +1,57 @@
-import React from 'react';
 import {
-  SiHtml5, SiCss3, SiJavascript, SiReact, SiNodedotjs, SiGithub,
-  SiTailwindcss, SiExpress, SiMysql, SiMongodb, SiTypescript, SiRedux, SiGraphql,
-  SiPostgresql, SiFirebase, SiAmazonwebservices, SiDocker, SiKubernetes, SiOpenai
-} from "react-icons/si";
-import { FaDatabase, FaExchangeAlt, FaRobot } from "react-icons/fa";
+  SiReact, SiTypescript, SiNodedotjs, SiPython, SiDocker, SiAmazonwebservices
+} from 'react-icons/si';
+import { FiCode, FiDatabase, FiCloud, FiCpu, FiServer, FiZap } from 'react-icons/fi';
 import styles from './Skill.module.css';
 
-const skillCategories = [
-    {
-        title: "Frontend",
-        skills: [
-            { icon: <SiReact />, color: '#61DBFB', name: "React.js" },
-            { icon: <SiRedux />, color: '#764ABC', name: "Redux" },
-            { icon: <SiTypescript />, color: '#3178C6', name: "TypeScript" },
-            { icon: <SiJavascript />, color: '#F7E01C', name: "JavaScript" },
-            { icon: <SiTailwindcss />, color: '#38B2AC', name: "Tailwind CSS" },
-            { icon: <SiHtml5 />, color: '#E34F26', name: "HTML5" },
-            { icon: <SiCss3 />, color: '#1572B6', name: "CSS3" },
-        ]
-    },
-    {
-        title: "Backend & APIs",
-        skills: [
-            { icon: <SiNodedotjs />, color: '#8CC84B', name: "Node.js" },
-            { icon: <SiExpress />, color: '#000', name: "Express.js" },
-            { icon: <SiGraphql />, color: '#E10098', name: "GraphQL" },
-            { icon: <FaExchangeAlt />, color: '#58a6ff', name: "WebSockets/SSE" },
-            { icon: <FaDatabase />, color: '#4479A1', name: "REST API" },
-        ]
-    },
-    {
-        title: "Databases",
-        skills: [
-            { icon: <SiMongodb />, color: '#47A248', name: "MongoDB" },
-            { icon: <SiPostgresql />, color: '#336791', name: "PostgreSQL" },
-            { icon: <SiMysql />, color: '#4479A1', name: "MySQL" },
-            { icon: <SiFirebase />, color: '#FFCA28', name: "Firebase" },
-        ]
-    },
-    {
-        title: "Cloud & DevOps",
-        skills: [
-            { icon: <SiAmazonwebservices />, color: '#FF9900', name: "AWS (Lambda/EC2)" },
-            { icon: <SiGithub />, color: '#fff', name: "CI/CD Pipelines" },
-            { icon: <SiDocker />, color: '#2496ED', name: "Docker" },
-            { icon: <SiKubernetes />, color: '#326CE5', name: "Kubernetes" },
-        ]
-    },
-    {
-        title: "AI & Tools",
-        skills: [
-            { icon: <SiOpenai />, color: '#412991', name: "OpenAI / RAG" },
-            { icon: <FaRobot />, color: '#FF5733', name: "Prompt Engineering" },
-            { icon: <SiGithub />, color: '#fff', name: "Git / GitHub" },
-        ]
-    }
+const stack = [
+  ['React', SiReact],
+  ['Node.js', SiNodedotjs],
+  ['Python', SiPython],
+  ['TypeScript', SiTypescript],
+  ['Docker', SiDocker],
+  ['AWS', SiAmazonwebservices]
 ];
 
-const Skill = () => {
-    return (
-        <div className={styles.main}>
-            <h2 className={styles.heading}>Technical Skills</h2>
-            <div className={styles.categoryContainer}>
-                {skillCategories.map((category, catIndex) => (
-                    <div key={catIndex} className={styles.categoryBox}>
-                        <h3 className={styles.categoryTitle}>{category.title}</h3>
-                        <div className={styles.skillsGrid}>
-                            {category.skills.map((skill, index) => (
-                                <div key={index} className={styles.skillItem} title={skill.name}>
-                                    <div style={{ color: skill.color }} className={styles.icon}>
-                                        {skill.icon}
-                                    </div>
-                                    <span className={styles.skillName}>{skill.name}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
-};
+const categories = [
+  ['Machine learning', FiCpu, ['Python', 'Model training', 'Model evaluation', 'scikit-learn', 'pandas', 'Text classification']],
+  ['AI & automation', FiZap, ['AI chatbots', 'Workflow automation', 'RAG', 'OpenAI', 'Anthropic', 'Gemini', 'Azure Document Intelligence', 'PaddleOCR', 'ElevenLabs']],
+  ['Frontend', FiCode, ['React', 'React Native', 'Redux', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3']],
+  ['Backend & APIs', FiServer, ['Node.js', 'Express', 'Fastify', 'Flask', 'Java', 'GraphQL', 'REST APIs', 'WebSockets', 'SSE', 'JWT', 'Zod', 'Twilio', 'Plivo', 'Meta Ads API']],
+  ['Databases', FiDatabase, ['MongoDB', 'PostgreSQL', 'Qdrant', 'Firebase', 'MySQL']],
+  ['Cloud & tools', FiCloud, ['AWS Lambda', 'EC2', 'CloudFront', 'CI/CD', 'Docker', 'Kubernetes (basic)', 'Git', 'GitHub', 'Postman']]
+];
 
-export default Skill;
+export function CoreStack() {
+  return (
+    <div className={styles.strip}>
+      <span className={styles.label}>Tech stack</span>
+      <ul className={styles.logos}>
+        {stack.map(([name, Icon]) => (
+          <li key={name}>
+            <Icon aria-hidden="true" />
+            <span className={name === 'AWS' ? styles.visuallyHidden : ''}>{name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
+export default function Skill() {
+  return (
+    <section id="skills" aria-labelledby="skills-title" className="section split">
+      <h2 id="skills-title" className="sectionTitle">Technical skills</h2>
+      <div>
+        {categories.map(([title, Icon, skills]) => (
+          <div className={styles.category} key={title}>
+            <h3><Icon aria-hidden="true" />{title}</h3>
+            <ul>
+              {skills.map(skill => <li key={skill}>{skill}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

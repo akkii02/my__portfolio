@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none">
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#edf3ff"/><stop offset="1" stop-color="#abc3ff"/>
+    </linearGradient>
+    <linearGradient id="card" x2=".9" y2=".65">
+      <stop stop-color="#497bff"/><stop offset=".62" stop-color="#204def"/><stop offset="1" stop-color="#1332bd"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".7" y2="1">
+      <stop stop-color="#fff"/><stop offset=".32" stop-color="#c6d3ef"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#b4c5da"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-70%" width="200%" height="270%">
+      <feDropShadow dx="0" dy="22" stdDeviation="19" flood-color="#08267d" flood-opacity=".3"/>
+    </filter>
+    <clipPath id="corners"><rect width="366" height="224" rx="22"/></clipPath>
+    <path id="curve" d="M100 272C292 197 278 86 408 33"/>
+    <g id="lines">
+      <use href="#curve"/><use href="#curve" x="8"/><use href="#curve" x="16"/>
+      <use href="#curve" x="24"/><use href="#curve" x="32"/><use href="#curve" x="40"/>
+    </g>
+    <g id="dots" fill="white">
+      <circle r="4"/><circle cx="14" r="4"/><circle cx="28" r="4"/><circle cx="42" r="4"/>
+    </g>
+  </defs>
+  <path fill="url(#background)" d="M0 0h640v430H0z"/>
+  <g transform="translate(194 80) rotate(10 183 112)" filter="url(#shadow)">
+    <rect width="366" height="224" rx="22" fill="#fff"/>
+    <path fill="#1e2544" d="M0 39h366v44H0z"/>
+    <path stroke="#dbdfeb" stroke-width="9" d="M274 113h57m-57 19h57"/>
+  </g>
+  <g transform="translate(105 106) rotate(-12 183 112)">
+    <rect width="366" height="224" rx="22" fill="url(#card)" filter="url(#shadow)"/>
+    <g clip-path="url(#corners)" stroke="#c3dbff" opacity=".4">
+      <use href="#lines"/><use href="#lines" x="48"/><use href="#lines" x="96"/><use href="#lines" x="144"/>
+    </g>
+    <g fill="white" font-family="Arial,sans-serif">
+      <text x="24" y="47" font-size="26" letter-spacing="-1" font-weight="bold">Wallet</text>
+      <text x="248" y="188" font-size="20" letter-spacing="4">2846</text>
+    </g>
+    <rect x="27" y="88" width="54" height="42" rx="9" fill="url(#metal)"/>
+    <path stroke="#7789aa" d="M27 100h12l6-5V88m-18 30h12l6 5v7m-18-21h12m42 0H69m12-9H69l-6-5V88m18 30H69l-6 5v7M39 100v18m30-18v18m-5-12v9H46v-12h18"/>
+    <g stroke="#fff" stroke-linecap="round" stroke-width="3.4">
+      <path d="M107 101q5 8 0 16m8-21q8 13 0 26m8-31q11 18 0 36"/>
+    </g>
+    <use href="#dots" x="31" y="181"/><use href="#dots" x="103" y="181"/><use href="#dots" x="175" y="181"/>
+    <circle cx="301" cy="39" r="19" fill="#fff" opacity=".66"/>
+    <circle cx="324" cy="39" r="19" fill="#fff" opacity=".86"/>
+  </g>
+</svg>
